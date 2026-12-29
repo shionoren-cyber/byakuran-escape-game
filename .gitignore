@@ -1,0 +1,20 @@
+# OS / エディタ生成ファイル
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp
+
+# 秘密情報・環境変数（誤って公開リポジトリへ上げないため）
+.env
+.env.*
+*.key
+*.pem
+*.jks
+*.keystore
+secrets/
+
+# 将来 Node.js やビルドツールを入れた場合
+node_modules/
+dist/
+build/
