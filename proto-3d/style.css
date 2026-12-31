@@ -19,49 +19,35 @@ html, body {
   display: block;
   width: 100vw;
   height: 100vh;
+  cursor: grab;
 }
 
-/* 中央レティクル */
-#reticle {
+#game-canvas.dragging {
+  cursor: grabbing;
+}
+
+#game-canvas.pointer-hover {
+  cursor: pointer;
+}
+
+/* カーソル付近の操作ガイド */
+#hover-prompt {
   position: fixed;
-  top: 50%;
-  left: 50%;
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.75);
-  border: 1.5px solid rgba(0, 0, 0, 0.5);
-  pointer-events: none;
-  transition: transform 0.12s ease, background 0.12s ease;
-  z-index: 10;
-}
-
-#reticle.active {
-  transform: scale(1.9);
-  background: #facc15;
-}
-
-/* 操作プロンプト */
-#interact-prompt {
-  position: fixed;
-  top: 55%;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 6px 14px;
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(250, 204, 21, 0.7);
-  border-radius: 8px;
-  font-size: 14px;
+  padding: 5px 12px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(250, 204, 21, 0.8);
+  border-radius: 6px;
+  font-size: 13px;
   white-space: nowrap;
   pointer-events: none;
-  z-index: 11;
+  transform: translate(14px, 14px);
+  z-index: 12;
 }
 
 /* 長押しチャージゲージ */
 #charge-bar-wrap {
   position: fixed;
-  top: 60%;
+  top: 52%;
   left: 50%;
   transform: translateX(-50%);
   width: 160px;
@@ -71,13 +57,69 @@ html, body {
   border-radius: 999px;
   overflow: hidden;
   pointer-events: none;
-  z-index: 11;
+  z-index: 12;
 }
 
 #charge-bar-fill {
   width: 0%;
   height: 100%;
   background: linear-gradient(90deg, #38bdf8, #22c55e);
+}
+
+/* 右上の設定ボタン＆パネル */
+#settings-btn {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(15, 23, 42, 0.8);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 30;
+}
+
+#settings-panel {
+  position: fixed;
+  top: 64px;
+  right: 14px;
+  width: 220px;
+  padding: 14px 16px;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  border-radius: 12px;
+  z-index: 31;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-title {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#settings-panel label {
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+#settings-panel input[type="range"] {
+  width: 100%;
+  cursor: pointer;
+}
+
+#settings-close-btn {
+  padding: 6px 12px;
+  background: #334155;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
 }
 
 /* メッセージ通知 */
@@ -92,7 +134,7 @@ html, body {
   border-radius: 10px;
   font-size: 14px;
   z-index: 20;
-  max-width: 90vw;
+  max-width: 80vw;
   text-align: center;
 }
 
@@ -102,11 +144,11 @@ html, body {
   bottom: 16px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(15, 23, 42, 0.82);
+  background: rgba(15, 23, 42, 0.85);
   border: 1px solid rgba(148, 163, 184, 0.35);
   border-radius: 12px;
   padding: 8px 12px;
-  min-width: 240px;
+  min-width: 260px;
   z-index: 15;
 }
 
@@ -122,20 +164,32 @@ html, body {
   gap: 8px;
   justify-content: center;
   min-height: 36px;
+  flex-wrap: wrap;
 }
 
 .inv-slot {
   padding: 6px 12px;
-  background: rgba(30, 41, 59, 0.9);
+  background: rgba(30, 41, 59, 0.95);
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 8px;
   font-size: 13px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inv-slot .slot-num {
+  font-size: 11px;
+  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.8);
+  padding: 1px 5px;
+  border-radius: 4px;
 }
 
 .inv-slot.selected {
   border-color: #facc15;
-  background: rgba(250, 204, 21, 0.2);
+  background: rgba(250, 204, 21, 0.22);
 }
 
 /* 開始オーバーレイ */
@@ -155,7 +209,7 @@ html, body {
   border-radius: 16px;
   padding: 28px 32px;
   text-align: center;
-  max-width: 440px;
+  max-width: 460px;
   width: 90%;
 }
 
@@ -218,22 +272,6 @@ html, body {
   transform: translate(-50%, -50%);
 }
 
-#touch-action-btn {
-  position: fixed;
-  right: 24px;
-  bottom: 34px;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  border: 2px solid #facc15;
-  background: rgba(250, 204, 21, 0.25);
-  color: #fff;
-  font-size: 15px;
-  font-weight: bold;
-  z-index: 20;
-  touch-action: none;
-}
-
 /* メモモーダル */
 #memo-modal {
   position: fixed;
@@ -280,7 +318,6 @@ html, body {
   display: none !important;
 }
 
-/* タッチ対応端末ならスティック表示 */
 @media (pointer: coarse) {
   #joystick-zone {
     display: block;
