@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>3D脱出ゲーム プロトタイプ（操作改善版）</title>
+  <title>3D脱出ゲーム プロトタイプ（第2段階・ソロ版）</title>
   <link rel="stylesheet" href="style.css" />
   <script type="importmap">
     {
@@ -16,7 +16,7 @@
 <body>
   <canvas id="game-canvas"></canvas>
 
-  <!-- マウスカーソル付近に出るホバーガイド -->
+  <!-- マウスカーソル付近のホバーガイド -->
   <div id="hover-prompt" class="hidden"></div>
 
   <!-- 長押しチャージゲージ -->
@@ -24,7 +24,7 @@
     <div id="charge-bar-fill"></div>
   </div>
 
-  <!-- 右上の設定アイコン＆感度パネル -->
+  <!-- 右上の設定アイコン＆パネル -->
   <button id="settings-btn" title="設定">⚙️</button>
   <div id="settings-panel" class="hidden">
     <div class="settings-title">設定</div>
@@ -32,24 +32,31 @@
       視点感度: <span id="sens-value">1.0</span>
     </label>
     <input type="range" id="sens-slider" min="0.2" max="2.5" step="0.1" value="1.0" />
+    <label class="checkbox-label">
+      <input type="checkbox" id="invert-look-chk" />
+      <span>カメラ操作を反転（FPS風）</span>
+    </label>
     <button id="settings-close-btn">閉じる</button>
   </div>
 
   <!-- 上部メッセージログ -->
   <div id="message-box" class="hidden"></div>
 
-  <!-- 共有インベントリ（数字キー 1〜9 / クリック / タップ） -->
+  <!-- 共有インベントリ＆解析ボタン -->
   <div id="inventory">
-    <div class="inv-title">共有インベントリ（1〜9キー / クリック / タップで選択）</div>
+    <div class="inv-header">
+      <span class="inv-title">インベントリ（1〜9キー / クリック / タップで選択）</span>
+      <button id="open-overlay-btn" class="hidden">重ね合わせ解析</button>
+    </div>
     <div id="inventory-slots"></div>
   </div>
 
   <!-- 開始オーバーレイ -->
   <div id="start-overlay">
     <div class="overlay-card">
-      <h1>3D脱出プロトタイプ</h1>
+      <h1>3D脱出プロトタイプ（ソロ版）</h1>
       <p>
-        <strong>PC:</strong> WASD移動 / 左ドラッグで視点回転 / クリックで調査 / 1〜9キーでアイテム選択<br />
+        <strong>PC:</strong> WASD移動 / 左ドラッグで視点回転 / クリックで調査 / 1〜9キーで選択<br />
         <strong>iPad・スマホ:</strong> 左スティック移動 / スワイプで視点回転 / タップで調査
       </p>
       <button id="start-btn">はじめる</button>
@@ -69,6 +76,46 @@
       <h2>残されたメモ</h2>
       <p id="memo-text"></p>
       <button id="memo-close-btn">閉じる</button>
+    </div>
+  </div>
+
+  <!-- 透過フィルム重ね合わせ解析モーダル -->
+  <div id="film-modal" class="hidden">
+    <div class="modal-card">
+      <h2>透過フィルム解析</h2>
+      <p class="modal-desc">フィルムBをドラッグして移動し、回転ボタンでAにぴったり重ねてください。</p>
+      <div id="film-stage">
+        <canvas id="film-a-canvas" width="260" height="160"></canvas>
+        <canvas id="film-b-canvas" width="260" height="160"></canvas>
+      </div>
+      <div class="film-controls">
+        <button id="film-rotate-btn">フィルムBを90°回転</button>
+        <button id="film-reset-btn">位置リセット</button>
+        <button id="film-close-btn">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 扉の2段階目：テンキー入力モーダル -->
+  <div id="keypad-modal" class="hidden">
+    <div class="modal-card keypad-card">
+      <h2>セキュリティ解除</h2>
+      <div id="keypad-display">---</div>
+      <div class="keypad-grid">
+        <button class="kp-btn" data-key="1">1</button>
+        <button class="kp-btn" data-key="2">2</button>
+        <button class="kp-btn" data-key="3">3</button>
+        <button class="kp-btn" data-key="4">4</button>
+        <button class="kp-btn" data-key="5">5</button>
+        <button class="kp-btn" data-key="6">6</button>
+        <button class="kp-btn" data-key="7">7</button>
+        <button class="kp-btn" data-key="8">8</button>
+        <button class="kp-btn" data-key="9">9</button>
+        <button class="kp-btn kp-sub" data-key="C">C</button>
+        <button class="kp-btn" data-key="0">0</button>
+        <button class="kp-btn kp-ok" data-key="OK">OK</button>
+      </div>
+      <button id="keypad-close-btn">閉じる</button>
     </div>
   </div>
 

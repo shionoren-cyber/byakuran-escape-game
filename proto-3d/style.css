@@ -22,20 +22,14 @@ html, body {
   cursor: grab;
 }
 
-#game-canvas.dragging {
-  cursor: grabbing;
-}
+#game-canvas.dragging { cursor: grabbing; }
+#game-canvas.pointer-hover { cursor: pointer; }
 
-#game-canvas.pointer-hover {
-  cursor: pointer;
-}
-
-/* カーソル付近の操作ガイド */
 #hover-prompt {
   position: fixed;
   padding: 5px 12px;
-  background: rgba(15, 23, 42, 0.88);
-  border: 1px solid rgba(250, 204, 21, 0.8);
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(250, 204, 21, 0.85);
   border-radius: 6px;
   font-size: 13px;
   white-space: nowrap;
@@ -44,7 +38,6 @@ html, body {
   z-index: 12;
 }
 
-/* 長押しチャージゲージ */
 #charge-bar-wrap {
   position: fixed;
   top: 52%;
@@ -75,7 +68,7 @@ html, body {
   height: 42px;
   border-radius: 10px;
   border: 1px solid rgba(148, 163, 184, 0.4);
-  background: rgba(15, 23, 42, 0.8);
+  background: rgba(15, 23, 42, 0.82);
   color: #fff;
   font-size: 20px;
   cursor: pointer;
@@ -86,31 +79,21 @@ html, body {
   position: fixed;
   top: 64px;
   right: 14px;
-  width: 220px;
+  width: 240px;
   padding: 14px 16px;
-  background: rgba(15, 23, 42, 0.94);
+  background: rgba(15, 23, 42, 0.95);
   border: 1px solid rgba(148, 163, 184, 0.4);
   border-radius: 12px;
   z-index: 31;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
-.settings-title {
-  font-size: 14px;
-  font-weight: bold;
-}
-
-#settings-panel label {
-  font-size: 13px;
-  color: #cbd5e1;
-}
-
-#settings-panel input[type="range"] {
-  width: 100%;
-  cursor: pointer;
-}
+.settings-title { font-size: 14px; font-weight: bold; }
+#settings-panel label { font-size: 13px; color: #cbd5e1; }
+.checkbox-label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+#settings-panel input[type="range"] { width: 100%; cursor: pointer; }
 
 #settings-close-btn {
   padding: 6px 12px;
@@ -122,42 +105,58 @@ html, body {
   font-size: 13px;
 }
 
-/* メッセージ通知 */
 #message-box {
   position: fixed;
   top: 18px;
   left: 50%;
   transform: translateX(-50%);
   padding: 10px 18px;
-  background: rgba(15, 23, 42, 0.9);
+  background: rgba(15, 23, 42, 0.92);
   border: 1px solid rgba(148, 163, 184, 0.4);
   border-radius: 10px;
   font-size: 14px;
   z-index: 20;
-  max-width: 80vw;
+  max-width: 82vw;
   text-align: center;
 }
 
-/* 共有インベントリ */
+/* インベントリ */
 #inventory {
   position: fixed;
   bottom: 16px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(15, 23, 42, 0.86);
   border: 1px solid rgba(148, 163, 184, 0.35);
   border-radius: 12px;
   padding: 8px 12px;
-  min-width: 260px;
+  min-width: 280px;
+  max-width: 92vw;
   z-index: 15;
 }
 
-.inv-title {
-  font-size: 11px;
-  color: #94a3b8;
+.inv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   margin-bottom: 6px;
-  text-align: center;
 }
+
+.inv-title { font-size: 11px; color: #94a3b8; }
+
+#open-overlay-btn {
+  padding: 4px 10px;
+  background: #0ea5e9;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#open-overlay-btn:hover { background: #0284c7; }
 
 #inventory-slots {
   display: flex;
@@ -193,7 +192,7 @@ html, body {
 }
 
 /* 開始オーバーレイ */
-#start-overlay {
+#start-overlay, #memo-modal, #film-modal, #keypad-modal {
   position: fixed;
   inset: 0;
   background: rgba(10, 12, 18, 0.72);
@@ -203,27 +202,18 @@ html, body {
   z-index: 50;
 }
 
-.overlay-card {
+.overlay-card, .modal-card {
   background: #1e293b;
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 16px;
-  padding: 28px 32px;
+  padding: 24px 28px;
   text-align: center;
-  max-width: 460px;
-  width: 90%;
+  max-width: 480px;
+  width: 92%;
 }
 
-.overlay-card h1 {
-  font-size: 22px;
-  margin-bottom: 12px;
-}
-
-.overlay-card p {
-  font-size: 13px;
-  line-height: 1.7;
-  color: #cbd5e1;
-  margin-bottom: 20px;
-}
+.overlay-card h1, .modal-card h2 { font-size: 20px; margin-bottom: 10px; }
+.overlay-card p, .modal-desc { font-size: 13px; line-height: 1.6; color: #cbd5e1; margin-bottom: 16px; }
 
 #start-btn {
   padding: 12px 32px;
@@ -236,11 +226,99 @@ html, body {
   cursor: pointer;
 }
 
-#start-btn:hover {
-  background: #2563eb;
+/* メモ */
+.memo-paper {
+  background: #fef3c7;
+  color: #1f2937;
+  padding: 24px 28px;
+  border-radius: 8px;
+  max-width: 380px;
+  width: 90%;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+.memo-paper h2 { font-size: 18px; margin-bottom: 12px; }
+.memo-paper p { font-size: 14px; line-height: 1.7; margin-bottom: 18px; white-space: pre-wrap; }
+#memo-close-btn { padding: 8px 20px; background: #1f2937; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+
+/* 透過フィルム重ね合わせ */
+#film-stage {
+  position: relative;
+  width: 340px;
+  height: 220px;
+  margin: 0 auto 16px;
+  background: #f8fafc;
+  border: 2px solid #94a3b8;
+  border-radius: 8px;
+  overflow: hidden;
+  touch-action: none;
 }
 
-/* タッチデバイス用コントロール */
+#film-a-canvas, #film-b-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#film-a-canvas { pointer-events: none; }
+#film-b-canvas {
+  cursor: move;
+  border: 1px dashed rgba(14, 165, 233, 0.65);
+}
+
+.film-controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.film-controls button, #keypad-close-btn {
+  padding: 8px 14px;
+  background: #334155;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* テンキー */
+.keypad-card { max-width: 280px; }
+#keypad-display {
+  background: #0f172a;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 26px;
+  letter-spacing: 8px;
+  margin-bottom: 14px;
+  font-family: monospace;
+  color: #38bdf8;
+}
+
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.kp-btn {
+  padding: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  background: #334155;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.kp-btn:hover { background: #475569; }
+.kp-ok { background: #16a34a; }
+.kp-sub { background: #b45309; }
+
+/* タッチデバイス用スティック */
 #joystick-zone {
   position: fixed;
   left: 20px;
@@ -251,7 +329,6 @@ html, body {
   touch-action: none;
   z-index: 20;
 }
-
 #joystick-base {
   width: 100%;
   height: 100%;
@@ -260,7 +337,6 @@ html, body {
   border: 2px solid rgba(255, 255, 255, 0.3);
   position: relative;
 }
-
 #joystick-stick {
   width: 48px;
   height: 48px;
@@ -272,54 +348,5 @@ html, body {
   transform: translate(-50%, -50%);
 }
 
-/* メモモーダル */
-#memo-modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 60;
-}
-
-.memo-paper {
-  background: #fef3c7;
-  color: #1f2937;
-  padding: 24px 28px;
-  border-radius: 8px;
-  max-width: 380px;
-  width: 90%;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-}
-
-.memo-paper h2 {
-  font-size: 18px;
-  margin-bottom: 12px;
-}
-
-.memo-paper p {
-  font-size: 14px;
-  line-height: 1.7;
-  margin-bottom: 18px;
-  white-space: pre-wrap;
-}
-
-#memo-close-btn {
-  padding: 8px 20px;
-  background: #1f2937;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.hidden {
-  display: none !important;
-}
-
-@media (pointer: coarse) {
-  #joystick-zone {
-    display: block;
-  }
-}
+.hidden { display: none !important; }
+@media (pointer: coarse) { #joystick-zone { display: block; } }
