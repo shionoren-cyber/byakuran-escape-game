@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>3D脱出ゲーム プロトタイプ（第1段階）</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js (CDN / ビルド不要) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D描画キャンバス -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- 中央レティクル（照準） -->
+  <div id="reticle"></div>
+
+  <!-- 照準が合ったときの操作ガイド -->
+  <div id="interact-prompt" class="hidden"></div>
+
+  <!-- 長押しチャージゲージ -->
+  <div id="charge-bar-wrap" class="hidden">
+    <div id="charge-bar-fill"></div>
+  </div>
+
+  <!-- 上部メッセージログ -->
+  <div id="message-box" class="hidden"></div>
+
+  <!-- 共有インベントリ（仮UI） -->
+  <div id="inventory">
+    <div class="inv-title">共有インベントリ</div>
+    <div id="inventory-slots"></div>
+  </div>
+
+  <!-- PC用開始オーバーレイ（Pointer Lock用） -->
+  <div id="start-overlay">
+    <div class="overlay-card">
+      <h1>3D脱出プロトタイプ</h1>
+      <p>
+        <strong>PC:</strong> クリックで開始 / WASD移動 / マウス視点 / 左クリック・E調査<br />
+        <strong>iPad・スマホ:</strong> 左スティック移動 / 右スワイプ視点 / タップ調査
+      </p>
+      <button id="start-btn">はじめる</button>
+    </div>
+  </div>
+
+  <!-- スマホ / iPad用 左バーチャルスティック -->
+  <div id="joystick-zone">
+    <div id="joystick-base">
+      <div id="joystick-stick"></div>
+    </div>
+  </div>
+
+  <!-- スマホ / iPad用 調査・長押しボタン -->
+  <button id="touch-action-btn" class="hidden">調査</button>
+
+  <!-- メモ表示モーダル -->
+  <div id="memo-modal" class="hidden">
+    <div class="memo-paper">
+      <h2>残されたメモ</h2>
+      <p id="memo-text"></p>
+      <button id="memo-close-btn">閉じる</button>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

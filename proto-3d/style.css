@@ -1,0 +1,288 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #14171f;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", sans-serif;
+  color: #f3f4f6;
+}
+
+#game-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* 中央レティクル */
+#reticle {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1.5px solid rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  transition: transform 0.12s ease, background 0.12s ease;
+  z-index: 10;
+}
+
+#reticle.active {
+  transform: scale(1.9);
+  background: #facc15;
+}
+
+/* 操作プロンプト */
+#interact-prompt {
+  position: fixed;
+  top: 55%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(250, 204, 21, 0.7);
+  border-radius: 8px;
+  font-size: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 11;
+}
+
+/* 長押しチャージゲージ */
+#charge-bar-wrap {
+  position: fixed;
+  top: 60%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 11;
+}
+
+#charge-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #22c55e);
+}
+
+/* メッセージ通知 */
+#message-box {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  border-radius: 10px;
+  font-size: 14px;
+  z-index: 20;
+  max-width: 90vw;
+  text-align: center;
+}
+
+/* 共有インベントリ */
+#inventory {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 12px;
+  padding: 8px 12px;
+  min-width: 240px;
+  z-index: 15;
+}
+
+.inv-title {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+#inventory-slots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  min-height: 36px;
+}
+
+.inv-slot {
+  padding: 6px 12px;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.inv-slot.selected {
+  border-color: #facc15;
+  background: rgba(250, 204, 21, 0.2);
+}
+
+/* 開始オーバーレイ */
+#start-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 18, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.overlay-card {
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 28px 32px;
+  text-align: center;
+  max-width: 440px;
+  width: 90%;
+}
+
+.overlay-card h1 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.overlay-card p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #cbd5e1;
+  margin-bottom: 20px;
+}
+
+#start-btn {
+  padding: 12px 32px;
+  background: #3b82f6;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#start-btn:hover {
+  background: #2563eb;
+}
+
+/* タッチデバイス用コントロール */
+#joystick-zone {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  width: 120px;
+  height: 120px;
+  display: none;
+  touch-action: none;
+  z-index: 20;
+}
+
+#joystick-base {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  position: relative;
+}
+
+#joystick-stick {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#touch-action-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 34px;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 2px solid #facc15;
+  background: rgba(250, 204, 21, 0.25);
+  color: #fff;
+  font-size: 15px;
+  font-weight: bold;
+  z-index: 20;
+  touch-action: none;
+}
+
+/* メモモーダル */
+#memo-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+}
+
+.memo-paper {
+  background: #fef3c7;
+  color: #1f2937;
+  padding: 24px 28px;
+  border-radius: 8px;
+  max-width: 380px;
+  width: 90%;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.memo-paper h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.memo-paper p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+  white-space: pre-wrap;
+}
+
+#memo-close-btn {
+  padding: 8px 20px;
+  background: #1f2937;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* タッチ対応端末ならスティック表示 */
+@media (pointer: coarse) {
+  #joystick-zone {
+    display: block;
+  }
+}
